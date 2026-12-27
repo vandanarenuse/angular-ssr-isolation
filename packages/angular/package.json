@@ -1,0 +1,52 @@
+{
+  "name": "@angular-ssr-isolation/angular",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Angular SSR isolation adapter and TransferState inspection plugin.",
+  "keywords": [
+    "angular",
+    "angular-ssr",
+    "ssr",
+    "transferstate",
+    "hydration",
+    "security",
+    "isolation-testing",
+    "cross-user-isolation",
+    "data-leak-detection",
+    "angular-testing"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/vandanarenuse/angular-ssr-isolation#readme",
+  "bugs": {
+    "url": "https://github.com/vandanarenuse/angular-ssr-isolation/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vandanarenuse/angular-ssr-isolation.git",
+    "directory": "packages/angular"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@angular-ssr-isolation/core": "^0.1.0",
+    "parse5": "^8.1.1"
+  }
+}

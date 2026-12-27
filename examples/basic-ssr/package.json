@@ -1,0 +1,13 @@
+{
+  "name": "@angular-ssr-isolation/example-basic-ssr",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal runnable example demonstrating @angular-ssr-isolation/core against a local HTTP SSR server.",
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "dependencies": {
+    "@angular-ssr-isolation/core": "^0.1.0"
+  }
+}

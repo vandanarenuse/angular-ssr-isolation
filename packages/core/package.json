@@ -1,0 +1,48 @@
+{
+  "name": "@angular-ssr-isolation/core",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Framework-independent Node.js/TypeScript SSR isolation testing engine.",
+  "keywords": [
+    "angular",
+    "ssr",
+    "server-side-rendering",
+    "ssr-testing",
+    "security",
+    "isolation-testing",
+    "cross-user-isolation",
+    "data-leak-detection",
+    "cache-validation",
+    "typescript"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/vandanarenuse/angular-ssr-isolation#readme",
+  "bugs": {
+    "url": "https://github.com/vandanarenuse/angular-ssr-isolation/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vandanarenuse/angular-ssr-isolation.git",
+    "directory": "packages/core"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  }
+}

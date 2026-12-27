@@ -1,0 +1,14 @@
+{
+  "name": "@angular-ssr-isolation/example-multi-user-isolation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Runnable example demonstrating multi-user SSR isolation, Angular TransferState inspection, cache validation, and anonymous follow-up checks.",
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "dependencies": {
+    "@angular-ssr-isolation/core": "^0.1.0",
+    "@angular-ssr-isolation/angular": "^0.1.0"
+  }
+}

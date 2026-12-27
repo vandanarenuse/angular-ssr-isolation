@@ -1,0 +1,31 @@
+{
+  "name": "angular-ssr-isolation",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Developer-friendly SSR isolation testing toolkit for Node.js/TypeScript and Angular.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "build:core": "npm run build --workspace=@angular-ssr-isolation/core",
+    "build:angular": "npm run build --workspace=@angular-ssr-isolation/angular",
+    "build:demo": "npm run build --workspace=demo-angular",
+    "build": "npm run build:core && npm run build:angular",
+    "serve:demo": "npm run serve:ssr:demo-angular --workspace=demo-angular",
+    "test": "vitest run",
+    "test:core": "npm run test --workspace=@angular-ssr-isolation/core",
+    "test:angular": "npm run test --workspace=@angular-ssr-isolation/angular",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

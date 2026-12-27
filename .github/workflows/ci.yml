@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build & Test (Node.js 22.22.3)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.3'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Core and Angular packages
+        run: npm run build
+
+      - name: Run package tests
+        run: npm test
+
+      - name: Run preserved POC tests
+        run: node --test packages/core/poc/poc.test.ts
+
+      - name: Build Angular SSR demo
+        run: npm run build:demo
+
+      - name: Run Angular SSR E2E tests
+        run: npm run test:e2e
+
+      - name: Run basic SSR example
+        run: node examples/basic-ssr/index.mjs
+
+      - name: Run multi-user isolation example
+        run: node examples/multi-user-isolation/index.mjs
