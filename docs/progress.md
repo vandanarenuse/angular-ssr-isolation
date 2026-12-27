@@ -45,14 +45,21 @@
   - Verified `npm.cmd pack --dry-run` (`core`: 35 files; `angular`: 19 files) and `npm.cmd pkg get name version license keywords`.
   - Publication status: **Not Published**.
 
+- **Task 13 (Phases 3–7) – GitHub Metadata, Git Initialization & First CI Run**
+  - Added `repository`, `homepage`, and `bugs` metadata to `packages/core/package.json` and `packages/angular/package.json`.
+  - Initialized Git (`main`), created initial commit `cd08ccd`, configured `origin` (`https://github.com/vandanarenuse/angular-ssr-isolation.git`), and pushed to `main`.
+  - Initial CI run `52160140736` failed at `npm ci` due to `package-lock.json` being out of sync with new package metadata; synced `package-lock.json` (`27a9ab1`) and re-pushed.
+  - Verified live Ubuntu CI run `52160405336` passed all steps (`conclusion: "success"`).
+  - Publication status: **Not Published**.
+
 ## Current Task
 
-- Task 13 Phase 2 completed; awaiting real GitHub repository URL and explicit approval for Git initialization, commit, and push.
+- Task 13 completed; repository is live on GitHub with passing `ubuntu-latest` CI.
 
 ## Next Steps
 
-1. Receive real GitHub repository URL and approval to run `git init`, add `repository`/`homepage`/`bugs` metadata, commit, and push.
-2. Verify live GitHub Actions workflow on `ubuntu-latest`.
+1. Decide on npm publishing timeline (packages are currently **Not Published**).
+2. Optionally add Angular 19–21 verification jobs when ready.
 
 ## Blockers
 
