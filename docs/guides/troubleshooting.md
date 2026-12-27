@@ -15,7 +15,7 @@ const angularApp = new AngularNodeAppEngine({
 });
 ```
 
-## 3. `Cannot find module '@angular-ssr-isolation/core'` when running examples
+## 3. `Cannot find module '@vandanasrenuse/angular-ssr-isolation-core'` when running examples
 Build the workspace packages first so `dist/` files exist:
 ```bash
 npm run build

@@ -9,7 +9,7 @@
 - **Angular Adapter (`packages/angular/src/`):** `transfer-state.ts`, `plugin.ts`, `types.ts`, `index.ts`.
 - **Demo & E2E (`apps/demo-angular/`):** `server.ts`, `profile.ts`, `ssr-isolation.e2e.test.ts`.
 - **Examples & CI:** `examples/basic-ssr`, `examples/multi-user-isolation`, `.github/workflows/ci.yml`.
-- **Packaging:** `@angular-ssr-isolation/core` and `@angular-ssr-isolation/angular` tarballs.
+- **Packaging:** `@vandanasrenuse/angular-ssr-isolation-core` and `@vandanasrenuse/angular-ssr-isolation-angular` tarballs.
 
 ## 2. Test Matrix
 

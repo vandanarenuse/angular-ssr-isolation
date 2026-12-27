@@ -3,14 +3,14 @@ import {
   createCanary,
   createIsolationSuite,
   handlerTarget,
-} from '@angular-ssr-isolation/core';
+} from '@vandanasrenuse/angular-ssr-isolation-core';
 import {
   angularTransferState,
   extractTransferState,
   resolveTransferStateScriptId,
 } from '../src/index.js';
 
-describe('QA Negative & Edge-Case Tests (@angular-ssr-isolation/angular)', () => {
+describe('QA Negative & Edge-Case Tests (@vandanasrenuse/angular-ssr-isolation-angular)', () => {
   it('falls back to ng-state when appId or scriptId is empty/whitespace', () => {
     expect(resolveTransferStateScriptId({ appId: '' })).toBe('ng-state');
     expect(resolveTransferStateScriptId({ appId: '   ' })).toBe('ng-state');

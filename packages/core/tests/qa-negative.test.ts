@@ -14,7 +14,7 @@ import {
   type IsolationPlugin,
 } from '../src/index.js';
 
-describe('QA Negative, Edge-Case & Concurrency Tests (@angular-ssr-isolation/core)', () => {
+describe('QA Negative, Edge-Case & Concurrency Tests (@vandanasrenuse/angular-ssr-isolation-core)', () => {
   describe('Canary generation negative & edge cases', () => {
     it('handles empty, very long, special, Unicode, and non-string labels safely', () => {
       const empty = createCanary('');
@@ -24,7 +24,7 @@ describe('QA Negative, Edge-Case & Concurrency Tests (@angular-ssr-isolation/cor
       const longCanary = createCanary(longLabel);
       expect(longCanary.length).toBeLessThan(90);
 
-      const unicode = createCanary('üser-🔐-email!!');
+      const unicode = createCanary('Ã¼ser-ðŸ”-email!!');
       expect(unicode).toMatch(/^iso_canary_[a-z0-9_-]+_[0-9a-f]{24}$/);
 
       const nonString = createCanary(null as unknown as string);
@@ -36,9 +36,9 @@ describe('QA Negative, Edge-Case & Concurrency Tests (@angular-ssr-isolation/cor
     it('handles empty secrets, Unicode secrets, multiple secrets, and URL fragments', () => {
       expect(redactSecret('')).toBe('[REDACTED:empty]');
 
-      const unicodeSecret = '秘密-token-🔑-999';
+      const unicodeSecret = 'ç§˜å¯†-token-ðŸ”‘-999';
       const fp = redactSecret(unicodeSecret);
-      expect(fp).not.toContain('秘密');
+      expect(fp).not.toContain('ç§˜å¯†');
       expect(fp).not.toContain('999');
       expect(fp).toMatch(/^\[REDACTED:len=\d+,sha256=[0-9a-f]{8}\]$/);
 

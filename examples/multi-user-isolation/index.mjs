@@ -3,8 +3,8 @@ import {
   createCanary,
   createIsolationSuite,
   httpTarget,
-} from '@angular-ssr-isolation/core';
-import { angularTransferState } from '@angular-ssr-isolation/angular';
+} from '@vandanasrenuse/angular-ssr-isolation-core';
+import { angularTransferState } from '@vandanasrenuse/angular-ssr-isolation-angular';
 
 /**
  * Starts a local HTTP server emitting Angular-style <script id="ng-state"> TransferState.

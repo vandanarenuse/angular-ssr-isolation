@@ -2,12 +2,12 @@
 
 A developer-friendly Server-Side Rendering (SSR) isolation testing toolkit for Node.js/TypeScript and Angular. It helps teams detect cross-user data leakage, `TransferState` contamination, and unsafe response caching through reproducible concurrent SSR tests.
 
-> **Current Maturity:** Alpha / Pre-release workspace (`0.1.0`, not published to npm). Built and verified locally on **Node.js `v22.22.3`** and **Angular `22.3.x`**.
+> **Current Maturity:** Alpha / Pre-release workspace (`0.1.1`, not published to npm). Built and verified locally on **Node.js `v22.22.3`** and **Angular `22.3.x`**.
 
 ## Package Overview
 
-- **`@angular-ssr-isolation/core`** ([packages/core](packages/core)): Framework-independent Node.js/TypeScript engine for synthetic user sessions, concurrent `httpTarget` / `handlerTarget` execution, canary HTML comparison, `Cache-Control`/`Vary` validation, and SHA-256 redacted diagnostic reports.
-- **`@angular-ssr-isolation/angular`** ([packages/angular](packages/angular)): Angular SSR `IsolationPlugin` (`angularTransferState()`, `extractTransferState()`) using `parse5` to inspect `<script id="...-state">` payloads without duplicating HTML leak findings.
+- **`@vandanasrenuse/angular-ssr-isolation-core`** ([packages/core](packages/core)): Framework-independent Node.js/TypeScript engine for synthetic user sessions, concurrent `httpTarget` / `handlerTarget` execution, canary HTML comparison, `Cache-Control`/`Vary` validation, and SHA-256 redacted diagnostic reports.
+- **`@vandanasrenuse/angular-ssr-isolation-angular`** ([packages/angular](packages/angular)): Angular SSR `IsolationPlugin` (`angularTransferState()`, `extractTransferState()`) using `parse5` to inspect `<script id="...-state">` payloads without duplicating HTML leak findings.
 - **`apps/demo-angular`** ([apps/demo-angular](apps/demo-angular)): Standalone Angular 22 SSR demo verifying isolated and deliberate leak modes end-to-end.
 
 ## Installation (Local Workspace)
@@ -20,8 +20,8 @@ npm run build
 ## Quick-Start Example
 
 ```ts
-import { createCanary, createIsolationSuite, httpTarget } from '@angular-ssr-isolation/core';
-import { angularTransferState } from '@angular-ssr-isolation/angular';
+import { createCanary, createIsolationSuite, httpTarget } from '@vandanasrenuse/angular-ssr-isolation-core';
+import { angularTransferState } from '@vandanasrenuse/angular-ssr-isolation-angular';
 
 const canaryA = createCanary('alice');
 const canaryB = createCanary('bob');
@@ -45,7 +45,7 @@ const report = await suite.run('/profile', {
 ## Quick Commands
 
 ```bash
-npm run build        # Build @angular-ssr-isolation/core and @angular-ssr-isolation/angular
+npm run build        # Build @vandanasrenuse/angular-ssr-isolation-core and @vandanasrenuse/angular-ssr-isolation-angular
 npm run build:demo   # Build Angular 22 SSR demo (apps/demo-angular)
 npm run test         # Run Core and Angular package tests (Vitest)
 npm run test:e2e     # Run E2E tests against the real Angular 22 SSR server

@@ -1,13 +1,13 @@
 # `apps/demo-angular` — Angular 22 SSR Isolation Demo
 
-A minimal standalone Angular 22 SSR application used to verify `@angular-ssr-isolation/core` and `@angular-ssr-isolation/angular` against a real Angular Node.js Express SSR server (`AngularNodeAppEngine`).
+A minimal standalone Angular 22 SSR application used to verify `@vandanasrenuse/angular-ssr-isolation-core` and `@vandanasrenuse/angular-ssr-isolation-angular` against a real Angular Node.js Express SSR server (`AngularNodeAppEngine`).
 
 > **Security Note:** All synthetic identities (`user-a`, `user-b`), `Authorization: Bearer synthetic-token-*` headers, cookies (`sid=synthetic-*`), and `X-Demo-Canary` / `X-Demo-Leak-Mode` headers are **for local verification only**. They are not a production authentication system.
 
 ## Commands (from workspace root)
 
 ```bash
-npm run build        # Build @angular-ssr-isolation/core and @angular-ssr-isolation/angular
+npm run build        # Build @vandanasrenuse/angular-ssr-isolation-core and @vandanasrenuse/angular-ssr-isolation-angular
 npm run build:demo   # Build Angular 22 SSR demo (apps/demo-angular/dist/demo-angular)
 npm run serve:demo   # Start local SSR server on http://localhost:4000
 npm run test         # Run Core + Angular package tests

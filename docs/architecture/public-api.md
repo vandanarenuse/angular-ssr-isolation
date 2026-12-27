@@ -1,6 +1,6 @@
 # Public API Design Proposal (MVP)
 
-> **Status:** Validated Proposal (Task 4). Focused on the two MVP packages: `@angular-ssr-isolation/core` and `@angular-ssr-isolation/angular` (no CLI/meta-package in MVP).
+> **Status:** Validated Proposal (Task 4). Focused on the two MVP packages: `@vandanasrenuse/angular-ssr-isolation-core` and `@vandanasrenuse/angular-ssr-isolation-angular` (no CLI/meta-package in MVP).
 
 ## 1. API Design Approaches Compared
 
@@ -16,7 +16,7 @@
 
 ---
 
-## 2. Core Public API (`@angular-ssr-isolation/core` — Implemented)
+## 2. Core Public API (`@vandanasrenuse/angular-ssr-isolation-core` — Implemented)
 
 ```typescript
 export interface HttpExecutionTarget {
@@ -108,10 +108,10 @@ export declare function createIsolationSuite(options: IsolationSuiteOptions): Is
 
 ---
 
-## 3. Angular Public API (`@angular-ssr-isolation/angular` — Implemented)
+## 3. Angular Public API (`@vandanasrenuse/angular-ssr-isolation-angular` — Implemented)
 
 ```typescript
-import type { IsolationPlugin } from '@angular-ssr-isolation/core';
+import type { IsolationPlugin } from '@vandanasrenuse/angular-ssr-isolation-core';
 
 export interface TransferStateOptions {
   /** Angular APP_ID used to construct `<script id="${appId}-state">`. Defaults to `'ng'`. */
@@ -153,8 +153,8 @@ export declare function angularTransferState(
 
 ```typescript
 import { describe, it, expect } from 'vitest';
-import { createIsolationSuite, createCanary } from '@angular-ssr-isolation/core';
-import { angularTransferState } from '@angular-ssr-isolation/angular';
+import { createIsolationSuite, createCanary } from '@vandanasrenuse/angular-ssr-isolation-core';
+import { angularTransferState } from '@vandanasrenuse/angular-ssr-isolation-angular';
 
 describe('SSR User Isolation', () => {
   it('prevents cross-user HTML and TransferState leakage', async () => {

@@ -3,7 +3,7 @@ import {
   createCanary,
   createIsolationSuite,
   httpTarget,
-} from '@angular-ssr-isolation/core';
+} from '@vandanasrenuse/angular-ssr-isolation-core';
 
 /**
  * Starts a minimal local HTTP SSR server for demonstration.

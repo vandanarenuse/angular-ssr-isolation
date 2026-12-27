@@ -1,11 +1,11 @@
-# `@angular-ssr-isolation/core`
+# `@vandanasrenuse/angular-ssr-isolation-core`
 
 Framework-independent Node.js/TypeScript SSR isolation testing engine.
 
 ## Installation
 
 ```bash
-npm install --save-dev @angular-ssr-isolation/core
+npm install --save-dev @vandanasrenuse/angular-ssr-isolation-core
 ```
 
 ## Public API

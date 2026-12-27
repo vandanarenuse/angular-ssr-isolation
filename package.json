@@ -13,14 +13,14 @@
     "examples/*"
   ],
   "scripts": {
-    "build:core": "npm run build --workspace=@angular-ssr-isolation/core",
-    "build:angular": "npm run build --workspace=@angular-ssr-isolation/angular",
+    "build:core": "npm run build --workspace=@vandanasrenuse/angular-ssr-isolation-core",
+    "build:angular": "npm run build --workspace=@vandanasrenuse/angular-ssr-isolation-angular",
     "build:demo": "npm run build --workspace=demo-angular",
     "build": "npm run build:core && npm run build:angular",
     "serve:demo": "npm run serve:ssr:demo-angular --workspace=demo-angular",
     "test": "vitest run",
-    "test:core": "npm run test --workspace=@angular-ssr-isolation/core",
-    "test:angular": "npm run test --workspace=@angular-ssr-isolation/angular",
+    "test:core": "npm run test --workspace=@vandanasrenuse/angular-ssr-isolation-core",
+    "test:angular": "npm run test --workspace=@vandanasrenuse/angular-ssr-isolation-angular",
     "test:e2e": "vitest run --config vitest.e2e.config.ts"
   },
   "devDependencies": {

@@ -1,4 +1,10 @@
-# Changelog — `@angular-ssr-isolation/core`
+# Changelog — `@vandanasrenuse/angular-ssr-isolation-core`
+
+## 0.1.1 – Personal npm Scope Migration
+
+### Changed
+
+- Migrated package name from `@angular-ssr-isolation/core` to `@vandanasrenuse/angular-ssr-isolation-core` (original `@angular-ssr-isolation/core@0.1.0` was not published to npm).
 
 ## 0.1.0 – Initial Release
 

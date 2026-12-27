@@ -1,6 +1,6 @@
 # Basic SSR Isolation Example
 
-Minimal runnable example showing how to use `@angular-ssr-isolation/core` (`createCanary`, `createIsolationSuite`, `httpTarget`) against a local HTTP SSR endpoint.
+Minimal runnable example showing how to use `@vandanasrenuse/angular-ssr-isolation-core` (`createCanary`, `createIsolationSuite`, `httpTarget`) against a local HTTP SSR endpoint.
 
 ## Run
 

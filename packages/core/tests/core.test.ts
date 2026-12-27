@@ -14,7 +14,7 @@ import {
 } from '../src/index.js';
 import { startMockSsrServer } from '../poc/mock-ssr-server.js';
 
-describe('@angular-ssr-isolation/core', () => {
+describe('@vandanasrenuse/angular-ssr-isolation-core', () => {
   it('generates unique high-entropy synthetic canaries', () => {
     const c1 = createCanary('User Email!');
     const c2 = createCanary('User Email!');

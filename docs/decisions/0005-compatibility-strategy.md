@@ -8,7 +8,7 @@
 - **Angular:** Angular 17–18 use `CommonEngine` (deprecated in v22); Angular 19–22 use `AngularAppEngine` / `AngularNodeAppEngine`.
 
 ## Decision
-1. **Node.js:** Target **Node.js 22.12+** as the verified primary baseline. Evaluate **Node.js 20.19+** in CI for `@angular-ssr-isolation/core` before lowering `engines.node` (do not change peer/engine declarations without CI evidence).
+1. **Node.js:** Target **Node.js 22.12+** as the verified primary baseline. Evaluate **Node.js 20.19+** in CI for `@vandanasrenuse/angular-ssr-isolation-core` before lowering `engines.node` (do not change peer/engine declarations without CI evidence).
 2. **Angular 19–22:** Primary adapter target, subject to per-version API verification.
 3. **Angular 17–18:** Supported for HTTP-based SSR testing and HTML `<script id="ng-state">` inspection; do not promise in-process `CommonEngine` integration.
 

@@ -7,7 +7,7 @@
 
 | Suite / Command | Result | Scope & Counts |
 | :--- | :---: | :--- |
-| `npm.cmd run build` | **PASS** | `@angular-ssr-isolation/core` + `@angular-ssr-isolation/angular` (`tsc`) |
+| `npm.cmd run build` | **PASS** | `@vandanasrenuse/angular-ssr-isolation-core` + `@vandanasrenuse/angular-ssr-isolation-angular` (`tsc`) |
 | `npx.cmd vitest run --coverage` | **PASS** | **27/27 tests** across `4` files (`core.test.ts` 7, `core/qa-negative.test.ts` 10, `angular.test.ts` 7, `angular/qa-negative.test.ts` 3) |
 | `npm.cmd run test:e2e` | **PASS** | **9/9 tests** across `2` files (`ssr-isolation.e2e.test.ts` 5, `qa-negative.e2e.test.ts` 4) against real Angular 22 SSR `server.mjs` |
 | `node --test packages/core/poc/poc.test.ts` | **PASS** | **13/13 tests** preserved |

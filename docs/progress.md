@@ -58,9 +58,15 @@
   - Verified GitHub Actions run `52162153886` (`ubuntu-latest`, Node.js `22.22.3`) passed all steps (`conclusion: "success"`).
   - Publication status: **Not Published**.
 
+- **Task 22 – Personal npm Namespace Migration**
+  - Migrated active package names to `@vandanasrenuse/angular-ssr-isolation-core@0.1.1` and `@vandanasrenuse/angular-ssr-isolation-angular@0.1.1` (`^0.1.1` dependency).
+  - Updated `packages/`, `examples/`, `apps/demo-angular/tests/`, `docs/`, `README.md`, and `PROJECT_MEMORY.md`; preserved `v0.1.0` tag and `docs/releases/v0.1.0.md` with historical notice; created `docs/releases/v0.1.1.md`.
+  - Regenerated `package-lock.json` and verified workspace resolution.
+  - Publication status: **Not Published**.
+
 ## Current Task
 
-- Task 15 completed (**PASS WITH LIMITATIONS** — verified on Node.js `v22.22.3` & Angular `22.3.x` locally and on `ubuntu-latest` CI).
+- Task 22 completed; ready for local build/test verification, commit/push, and `v0.1.1` release.
 
 ## Next Steps
 

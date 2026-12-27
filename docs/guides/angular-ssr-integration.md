@@ -1,6 +1,6 @@
-# Angular SSR Integration Guide (`@angular-ssr-isolation/angular`)
+# Angular SSR Integration Guide (`@vandanasrenuse/angular-ssr-isolation-angular`)
 
-`@angular-ssr-isolation/angular` inspects Angular's serialized `TransferState` (`<script id="...-state">`) using `parse5`.
+`@vandanasrenuse/angular-ssr-isolation-angular` inspects Angular's serialized `TransferState` (`<script id="...-state">`) using `parse5`.
 
 ## Verified Compatibility
 
@@ -10,7 +10,7 @@
 ## Plugin Configuration (`angularTransferState`)
 
 ```ts
-import { angularTransferState } from '@angular-ssr-isolation/angular';
+import { angularTransferState } from '@vandanasrenuse/angular-ssr-isolation-angular';
 
 // Default: inspects <script id="ng-state">
 const defaultPlugin = angularTransferState();
@@ -25,7 +25,7 @@ const multiApp = angularTransferState({ appIds: ['shell', 'widget'] });
 ## Standalone Extraction (`extractTransferState`)
 
 ```ts
-import { extractTransferState } from '@angular-ssr-isolation/angular';
+import { extractTransferState } from '@vandanasrenuse/angular-ssr-isolation-angular';
 
 const result = extractTransferState(html, { appId: 'ng' });
 if (result.status === 'ok') {

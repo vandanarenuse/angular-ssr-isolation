@@ -8,8 +8,8 @@ The initial MVP must stay small, strongly typed, and avoid premature CLI or meta
 
 ## Decision
 Publish two scoped packages for the initial MVP:
-- `@angular-ssr-isolation/core` (`createIsolationSuite`, `createCanary`, synthetic user sessions, concurrent HTTP requests, HTML canary detection, `Cache-Control`/`Vary` validation, redacted reports)
-- `@angular-ssr-isolation/angular` (`extractTransferState(html)`, `angularTransferState()`, cross-user `TransferState` canary validation)
+- `@vandanasrenuse/angular-ssr-isolation-core` (`createIsolationSuite`, `createCanary`, synthetic user sessions, concurrent HTTP requests, HTML canary detection, `Cache-Control`/`Vary` validation, redacted reports)
+- `@vandanasrenuse/angular-ssr-isolation-angular` (`extractTransferState(html)`, `angularTransferState()`, cross-user `TransferState` canary validation)
 
 Adopt the imperative fluent API (`createIsolationSuite(...)` + `suite.run(...)`) and defer any CLI/meta-package (`angular-ssr-isolation`) to post-MVP.
 

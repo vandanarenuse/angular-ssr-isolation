@@ -8,8 +8,8 @@ import {
   createCanary,
   createIsolationSuite,
   httpTarget,
-} from '@angular-ssr-isolation/core';
-import { angularTransferState } from '@angular-ssr-isolation/angular';
+} from '@vandanasrenuse/angular-ssr-isolation-core';
+import { angularTransferState } from '@vandanasrenuse/angular-ssr-isolation-angular';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const serverEntry = resolve(__dirname, '../dist/demo-angular/server/server.mjs');

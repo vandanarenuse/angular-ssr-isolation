@@ -1,6 +1,6 @@
-# Core API Guide (`@angular-ssr-isolation/core`)
+# Core API Guide (`@vandanasrenuse/angular-ssr-isolation-core`)
 
-`@angular-ssr-isolation/core` is framework-independent and has zero Angular or runtime dependencies.
+`@vandanasrenuse/angular-ssr-isolation-core` is framework-independent and has zero Angular or runtime dependencies.
 
 ## Execution Targets
 
@@ -10,7 +10,7 @@ Choose the target matching how you run your SSR server:
 - **`handlerTarget(handler, { baseUrl? })`:** Calls an in-process `(request: Request) => Promise<Response> | Response` handler directly.
 
 ```ts
-import { httpTarget, handlerTarget } from '@angular-ssr-isolation/core';
+import { httpTarget, handlerTarget } from '@vandanasrenuse/angular-ssr-isolation-core';
 
 const http = httpTarget('http://localhost:4000', { timeoutMs: 3000 });
 const inProcess = handlerTarget((req) => myServerHandler(req));

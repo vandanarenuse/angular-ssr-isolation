@@ -1,6 +1,6 @@
 {
-  "name": "@angular-ssr-isolation/angular",
-  "version": "0.1.0",
+  "name": "@vandanasrenuse/angular-ssr-isolation-angular",
+  "version": "0.1.1",
   "type": "module",
   "description": "Angular SSR isolation adapter and TransferState inspection plugin.",
   "keywords": [
@@ -46,7 +46,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@angular-ssr-isolation/core": "^0.1.0",
+    "@vandanasrenuse/angular-ssr-isolation-core": "^0.1.1",
     "parse5": "^8.1.1"
   }
 }

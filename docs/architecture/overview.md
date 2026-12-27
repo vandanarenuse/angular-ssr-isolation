@@ -1,6 +1,6 @@
 # Architecture Overview
 
-> **Status:** Task 9 Complete — `@angular-ssr-isolation/core`, `@angular-ssr-isolation/angular`, and `apps/demo-angular` (Angular 22 SSR) are built and verified end-to-end.
+> **Status:** Task 9 Complete — `@vandanasrenuse/angular-ssr-isolation-core`, `@vandanasrenuse/angular-ssr-isolation-angular`, and `apps/demo-angular` (Angular 22 SSR) are built and verified end-to-end.
 
 ## 1. Architecture Diagram
 
@@ -12,7 +12,7 @@
                  |                                      |
                  v                                      v
 +-----------------------------------+    +------------------------------+
-|  @angular-ssr-isolation/angular   |    |  apps/demo-angular           |
+|  @vandanasrenuse/angular-ssr-isolation-angular   |    |  apps/demo-angular           |
 |  (packages/angular)               |    |  (Demo SSR app + examples/)  |
 |  - extractTransferState(html)     |    +------------------------------+
 |  - angularTransferState() plugin  |                   |
@@ -22,7 +22,7 @@
                  |                       |  HTTP Endpoint               |
                  v                       +------------------------------+
 +-----------------------------------+                   ^
-|  @angular-ssr-isolation/core      |                   |
+|  @vandanasrenuse/angular-ssr-isolation-core      |                   |
 |  (packages/core)                  |-------------------+
 |  - Zero Angular dependencies      |  Concurrent HTTP (fetch) requests
 |  - createIsolationSuite           |  with synthetic user sessions
@@ -40,7 +40,7 @@
 
 No CLI or meta-package (`angular-ssr-isolation`) will be created in the initial MVP.
 
-| Responsibility | `@angular-ssr-isolation/core` | `@angular-ssr-isolation/angular` | Out of Scope (Reuse Existing) |
+| Responsibility | `@vandanasrenuse/angular-ssr-isolation-core` | `@vandanasrenuse/angular-ssr-isolation-angular` | Out of Scope (Reuse Existing) |
 | :--- | :---: | :---: | :--- |
 | HTTP-based SSR scenario management | **Owns** | Reuses core | — |
 | Synthetic user sessions & cookie isolation | **Owns** | Reuses core | — |
@@ -57,7 +57,7 @@ No CLI or meta-package (`angular-ssr-isolation`) will be created in the initial 
 
 ## 3. TransferState Validation Scope & Limitations
 
-### What Can Be Detected (`@angular-ssr-isolation/angular`)
+### What Can Be Detected (`@vandanasrenuse/angular-ssr-isolation-angular`)
 1. **Known synthetic canary leakage:** User A's synthetic canary token appearing inside User B's serialized `<script id="ng-state">` JSON.
 2. **Unexpected user-specific values:** Developer-registered private markers appearing in another user's or anonymous user's `TransferState`.
 3. **Unexpected shared state:** Keys marked as user-scoped returning identical serialized values across distinct synthetic users or anonymous follow-up requests.
@@ -92,7 +92,7 @@ Cache validation is strictly separated into four distinct layers:
 
 ## 6. Final MVP Scope
 
-### `@angular-ssr-isolation/core` (`packages/core`)
+### `@vandanasrenuse/angular-ssr-isolation-core` (`packages/core`)
 - `createIsolationSuite`
 - `createCanary`
 - Synthetic user sessions
@@ -101,7 +101,7 @@ Cache validation is strictly separated into four distinct layers:
 - `Cache-Control` / `Vary` validation
 - Redacted diagnostic reports
 
-### `@angular-ssr-isolation/angular` (`packages/angular`)
+### `@vandanasrenuse/angular-ssr-isolation-angular` (`packages/angular`)
 - `extractTransferState(html)`
 - `angularTransferState()` plugin
 - Cross-user `TransferState` canary validation

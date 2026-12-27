@@ -1,11 +1,11 @@
-# `@angular-ssr-isolation/angular`
+# `@vandanasrenuse/angular-ssr-isolation-angular`
 
-Angular SSR isolation adapter and `TransferState` (`<script id="...-state">`) inspection plugin for `@angular-ssr-isolation/core`.
+Angular SSR isolation adapter and `TransferState` (`<script id="...-state">`) inspection plugin for `@vandanasrenuse/angular-ssr-isolation-core`.
 
 ## Installation
 
 ```bash
-npm install --save-dev @angular-ssr-isolation/core @angular-ssr-isolation/angular
+npm install --save-dev @vandanasrenuse/angular-ssr-isolation-core @vandanasrenuse/angular-ssr-isolation-angular
 ```
 
 ## Public API

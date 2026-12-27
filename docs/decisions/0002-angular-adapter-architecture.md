@@ -1,4 +1,4 @@
-# ADR-0002: Angular Adapter Architecture (`@angular-ssr-isolation/angular`)
+# ADR-0002: Angular Adapter Architecture (`@vandanasrenuse/angular-ssr-isolation-angular`)
 
 - **Status:** Proposed (Ready for Final Approval)
 - **Date:** 2026-12-28
@@ -7,7 +7,7 @@
 Angular SSR exposes `<script id="ng-state">` (`TransferState`), `HttpTransferCache`, and `AngularAppEngine` / `AngularNodeAppEngine`. We must avoid duplicating core HTTP/HTML logic and avoid promising unverified in-process internals.
 
 ## Decision
-Implement `@angular-ssr-isolation/angular` in `packages/angular` as an Angular-specific plugin/adapter package for `packages/core`, scoped for MVP to:
+Implement `@vandanasrenuse/angular-ssr-isolation-angular` in `packages/angular` as an Angular-specific plugin/adapter package for `packages/core`, scoped for MVP to:
 - `extractTransferState(html)`
 - `angularTransferState()` plugin (known synthetic canary leakage, unexpected user-specific values, unexpected shared state, missing/duplicated expected keys)
 - Optional Angular 19–22 in-process helpers only after API verification.

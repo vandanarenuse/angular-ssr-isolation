@@ -4,14 +4,14 @@ import {
   createIsolationSuite,
   handlerTarget,
   type IsolationPlugin,
-} from '@angular-ssr-isolation/core';
+} from '@vandanasrenuse/angular-ssr-isolation-core';
 import {
   angularTransferState,
   extractTransferState,
   resolveTransferStateScriptId,
 } from '../src/index.js';
 
-describe('@angular-ssr-isolation/angular', () => {
+describe('@vandanasrenuse/angular-ssr-isolation-angular', () => {
   describe('resolveTransferStateScriptId & extractTransferState (synthetic Angular fixtures)', () => {
     it('defaults to ng-state and supports custom appId and scriptId override', () => {
       expect(resolveTransferStateScriptId()).toBe('ng-state');
@@ -84,7 +84,7 @@ describe('@angular-ssr-isolation/angular', () => {
       const target = handlerTarget((req) => {
         const isA = (req.headers.get('authorization') ?? '').includes('token-a');
         const tsPayload = JSON.stringify({
-          'ɵhttp-client|GET|/api/me': isA
+          'Éµhttp-client|GET|/api/me': isA
             ? { email: canaryA1, nested: [canaryA2] }
             : { email: canaryB, leaked: canaryA2 },
         });

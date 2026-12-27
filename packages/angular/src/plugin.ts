@@ -5,7 +5,7 @@ import {
   type IsolationFinding,
   type IsolationPlugin,
   type ResponseInspectionContext,
-} from '@angular-ssr-isolation/core';
+} from '@vandanasrenuse/angular-ssr-isolation-core';
 import {
   extractTransferState,
   resolveTransferStateScriptId,

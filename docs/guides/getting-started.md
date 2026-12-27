@@ -1,6 +1,6 @@
 # Getting Started
 
-This guide walks you through installing and running your first SSR isolation test with `@angular-ssr-isolation/core` and `@angular-ssr-isolation/angular`.
+This guide walks you through installing and running your first SSR isolation test with `@vandanasrenuse/angular-ssr-isolation-core` and `@vandanasrenuse/angular-ssr-isolation-angular`.
 
 ## Prerequisites
 
@@ -12,7 +12,7 @@ This guide walks you through installing and running your first SSR isolation tes
 > Note: These packages are not yet published to npm. In this monorepo, build them first with `npm run build`.
 
 ```bash
-npm install --save-dev @angular-ssr-isolation/core @angular-ssr-isolation/angular
+npm install --save-dev @vandanasrenuse/angular-ssr-isolation-core @vandanasrenuse/angular-ssr-isolation-angular
 ```
 
 ## Your First Isolation Test (Vitest)
@@ -23,8 +23,8 @@ import {
   createCanary,
   createIsolationSuite,
   httpTarget,
-} from '@angular-ssr-isolation/core';
-import { angularTransferState } from '@angular-ssr-isolation/angular';
+} from '@vandanasrenuse/angular-ssr-isolation-core';
+import { angularTransferState } from '@vandanasrenuse/angular-ssr-isolation-angular';
 
 describe('SSR Isolation', () => {
   it('keeps synthetic users isolated', async () => {
