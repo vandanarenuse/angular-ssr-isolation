@@ -10,6 +10,7 @@ export interface HttpExecutionTarget {
   kind: 'http';
   baseUrl: string;
   timeoutMs?: number;
+  redirect?: RequestRedirect;
 }
 
 export type RequestHandler = (request: Request) => Promise<Response> | Response;
@@ -65,6 +66,7 @@ export type IsolationFindingCode =
   | 'VARY_HEADER_MISSING'
   | 'ANONYMOUS_SHARED_RESPONSE_LEAK'
   | 'HTTP_REQUEST_ERROR'
+  | 'PLUGIN_ERROR'
   | (string & {});
 
 export interface IsolationFinding {

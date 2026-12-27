@@ -46,20 +46,22 @@
   - Publication status: **Not Published**.
 
 - **Task 13 (Phases 3–7) – GitHub Metadata, Git Initialization & First CI Run**
-  - Added `repository`, `homepage`, and `bugs` metadata to `packages/core/package.json` and `packages/angular/package.json`.
-  - Initialized Git (`main`), created initial commit `cd08ccd`, configured `origin` (`https://github.com/vandanarenuse/angular-ssr-isolation.git`), and pushed to `main`.
-  - Initial CI run `52160140736` failed at `npm ci` due to `package-lock.json` being out of sync with new package metadata; synced `package-lock.json` (`27a9ab1`) and re-pushed.
-  - Verified live Ubuntu CI run `52160405336` passed all steps (`conclusion: "success"`).
+  - Initialized Git (`main`), pushed to `https://github.com/vandanarenuse/angular-ssr-isolation`, and verified passing Ubuntu CI run `52160405336` / `52160677866`.
+
+- **Task 14 – Comprehensive QA, Negative Testing, Regression & Security Audit**
+  - Created `docs/qa/qa-test-plan.md`, `docs/qa/qa-defects.md`, and `docs/qa/qa-test-results.md`.
+  - Fixed 5 defects (`QA-001`–`QA-005`: `NaN`/invalid `concurrency`/`rounds`, empty/duplicate `users`, uncaught plugin exceptions, unbounded canary label, empty `appId`).
+  - Added negative, edge-case, and 10/25/50-user concurrency tests (`27/27` Vitest tests, **98.83% Stmts / 92.43% Branch** V8 coverage, `9/9` Angular 22 E2E tests, `13/13` POC tests passing).
   - Publication status: **Not Published**.
 
 ## Current Task
 
-- Task 13 completed; repository is live on GitHub with passing `ubuntu-latest` CI.
+- Task 14 completed (**PASS WITH LIMITATIONS** — verified on Node.js `v22.22.3` & Angular `22.3.x`; Task 14 changes not yet pushed to GitHub).
 
 ## Next Steps
 
-1. Decide on npm publishing timeline (packages are currently **Not Published**).
-2. Optionally add Angular 19–21 verification jobs when ready.
+1. Commit and push Task 14 QA fixes & tests to `origin/main` to verify on `ubuntu-latest` CI.
+2. Decide on npm publishing timeline (packages remain **Not Published**).
 
 ## Blockers
 

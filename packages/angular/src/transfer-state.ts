@@ -15,10 +15,11 @@ const DEFAULT_APP_ID = 'ng';
 export function resolveTransferStateScriptId(
   options?: TransferStateOptions,
 ): string {
-  if (options?.scriptId) {
-    return options.scriptId;
+  const explicit = options?.scriptId?.trim();
+  if (explicit) {
+    return explicit;
   }
-  const appId = options?.appId ?? DEFAULT_APP_ID;
+  const appId = options?.appId?.trim() || DEFAULT_APP_ID;
   return `${appId}-state`;
 }
 

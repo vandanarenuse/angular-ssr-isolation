@@ -35,12 +35,22 @@ export interface IsolationSuite {
   run(route: string, scenario: RunScenarioOptions): Promise<IsolationReport>;
 }
 
+function assertPositiveInteger(value: number, name: string): number {
+  if (!Number.isFinite(value) || value < 1) {
+    throw new RangeError(`${name} must be a finite number >= 1.`);
+  }
+  return Math.floor(value);
+}
+
 export function createIsolationSuite(
   options: IsolationSuiteOptions,
 ): IsolationSuite {
   const target = normalizeTarget(options.target);
-  const concurrency = Math.max(1, options.concurrency ?? 4);
-  const rounds = Math.max(1, options.rounds ?? 3);
+  const concurrency = assertPositiveInteger(
+    options.concurrency ?? 4,
+    'concurrency',
+  );
+  const rounds = assertPositiveInteger(options.rounds ?? 3, 'rounds');
   const plugins = options.plugins ?? [];
 
   async function executeSingleRequest(
@@ -95,12 +105,24 @@ export function createIsolationSuite(
       route: string,
       scenario: RunScenarioOptions,
     ): Promise<IsolationReport> {
+      if (!scenario.users || scenario.users.length === 0) {
+        throw new Error(
+          'Isolation scenario requires at least one synthetic user.',
+        );
+      }
+
       const safeRoute = sanitizeRouteForReport(route);
       const allSecrets = collectSecrets(scenario.users);
       const allFindings: IsolationFinding[] = [];
       const counts = new Map<string, number>();
 
       for (const u of scenario.users) {
+        if (!u.id || !u.id.trim()) {
+          throw new Error('Each synthetic user must have a non-empty id.');
+        }
+        if (counts.has(u.id)) {
+          throw new Error(`Duplicate synthetic user id: "${u.id}".`);
+        }
         counts.set(u.id, 0);
       }
 

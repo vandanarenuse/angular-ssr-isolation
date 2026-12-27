@@ -10,12 +10,13 @@ const DEFAULT_HANDLER_ORIGIN = 'http://localhost';
 
 export function httpTarget(
   baseUrl: string,
-  options?: { timeoutMs?: number },
+  options?: { timeoutMs?: number; redirect?: RequestRedirect },
 ): HttpExecutionTarget {
   return {
     kind: 'http',
     baseUrl: baseUrl.replace(/\/+$/, ''),
     timeoutMs: options?.timeoutMs,
+    redirect: options?.redirect,
   };
 }
 
@@ -37,7 +38,10 @@ export function normalizeTarget(
     return httpTarget(target);
   }
   if (target.kind === 'http') {
-    return httpTarget(target.baseUrl, { timeoutMs: target.timeoutMs });
+    return httpTarget(target.baseUrl, {
+      timeoutMs: target.timeoutMs,
+      redirect: target.redirect,
+    });
   }
   return handlerTarget(target.handler, { baseUrl: target.baseUrl });
 }
@@ -54,6 +58,7 @@ export async function executeTargetRequest(
     return fetch(`${target.baseUrl}${normalizedPath}`, {
       method: 'GET',
       headers,
+      redirect: target.redirect ?? 'follow',
       signal: AbortSignal.timeout(timeoutMs),
     });
   }

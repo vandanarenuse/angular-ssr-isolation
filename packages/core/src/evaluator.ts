@@ -1,5 +1,5 @@
 import { validateCacheHeaders } from './cache-validator.js';
-import { redactSecret } from './redact.js';
+import { redactSecret, redactText } from './redact.js';
 import type {
   CacheValidationOptions,
   IsolationFinding,
@@ -28,15 +28,56 @@ export function evaluateResponse(
   cacheCheck?: CacheValidationOptions,
 ): IsolationFinding[] {
   const findings: IsolationFinding[] = [];
+  const allSecrets = context.allUsers.flatMap((u) => [
+    ...u.canaries,
+    ...Object.values(u.headers ?? {}),
+    ...Object.values(u.cookies ?? {}),
+  ]);
 
   for (const plugin of plugins) {
-    findings.push(...plugin.inspectResponse(context));
+    try {
+      const pluginFindings = plugin.inspectResponse(context);
+      if (!Array.isArray(pluginFindings)) {
+        findings.push({
+          code: 'PLUGIN_ERROR',
+          severity: 'error',
+          route: context.route,
+          observedInUser: context.user.id,
+          message: `Plugin "${plugin.name}" returned a non-array result from inspectResponse.`,
+        });
+      } else {
+        findings.push(...pluginFindings);
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      findings.push({
+        code: 'PLUGIN_ERROR',
+        severity: 'error',
+        route: context.route,
+        observedInUser: context.user.id,
+        message: `Plugin "${plugin.name}" threw during inspectResponse: ${redactText(msg, allSecrets)}`,
+      });
+    }
   }
 
   let bodyForHtmlCheck = context.response.body;
   for (const plugin of plugins) {
     if (plugin.transformBodyForHtmlCheck) {
-      bodyForHtmlCheck = plugin.transformBodyForHtmlCheck(bodyForHtmlCheck);
+      try {
+        const transformed = plugin.transformBodyForHtmlCheck(bodyForHtmlCheck);
+        if (typeof transformed === 'string') {
+          bodyForHtmlCheck = transformed;
+        }
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        findings.push({
+          code: 'PLUGIN_ERROR',
+          severity: 'error',
+          route: context.route,
+          observedInUser: context.user.id,
+          message: `Plugin "${plugin.name}" threw during transformBodyForHtmlCheck: ${redactText(msg, allSecrets)}`,
+        });
+      }
     }
   }
 

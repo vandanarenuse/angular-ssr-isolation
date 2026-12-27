@@ -1,8 +1,9 @@
 # Dependencies
 node_modules/
 
-# Build outputs
+# Build outputs & coverage
 dist/
+coverage/
 packages/*/dist/
 apps/*/dist/
 apps/*/.angular/
