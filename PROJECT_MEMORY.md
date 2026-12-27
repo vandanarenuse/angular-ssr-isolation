@@ -29,6 +29,6 @@ Provide a developer-friendly, reliable toolkit for testing and verifying Server-
 
 ## Current Project Status
 
-- **Phase:** Task 14 Complete — Comprehensive QA, Negative Testing, Regression & Security Audit
-- **Current Milestone:** Fixed 3 High and 2 Medium defects (`QA-001`–`QA-005`), added negative/stress tests up to 50 concurrent users, achieved **98.83% statement / 92.43% branch** coverage across Core & Angular packages (`27/27` Vitest tests, `9/9` Angular 22 SSR E2E tests, `13/13` POC tests passing). Publication status: **Not Published**.
-- **Next Milestone:** Commit & push Task 14 QA fixes to verify remote Ubuntu CI, or decide on npm publishing.
+- **Phase:** Task 15 Complete — QA Fixes Committed, Pushed & Remote CI Verified
+- **Current Milestone:** Committed Task 14 & 15 QA fixes (`fb9675f`, including `QA-006` configurable `redirect` option on `httpTarget`), pushed to `origin/main`, and verified passing `ubuntu-latest` GitHub Actions run `52162153886` (`28/28` Vitest tests, **98.83% Stmts / 92.51% Branch**, `9/9` Angular 22 E2E tests, `13/13` POC tests, both examples). Publication status: **Not Published**.
+- **Next Milestone:** Decide on npm publishing or multi-version Angular (v19–v21) verification when ready.

@@ -49,19 +49,23 @@
   - Initialized Git (`main`), pushed to `https://github.com/vandanarenuse/angular-ssr-isolation`, and verified passing Ubuntu CI run `52160405336` / `52160677866`.
 
 - **Task 14 – Comprehensive QA, Negative Testing, Regression & Security Audit**
-  - Created `docs/qa/qa-test-plan.md`, `docs/qa/qa-defects.md`, and `docs/qa/qa-test-results.md`.
-  - Fixed 5 defects (`QA-001`–`QA-005`: `NaN`/invalid `concurrency`/`rounds`, empty/duplicate `users`, uncaught plugin exceptions, unbounded canary label, empty `appId`).
-  - Added negative, edge-case, and 10/25/50-user concurrency tests (`27/27` Vitest tests, **98.83% Stmts / 92.43% Branch** V8 coverage, `9/9` Angular 22 E2E tests, `13/13` POC tests passing).
+  - Created `docs/qa/qa-test-plan.md`, `docs/qa/qa-defects.md`, and `docs/qa/qa-test-results.md`; fixed `QA-001`–`QA-005`.
+
+- **Task 15 – QA Fix Commit, GitHub Push & Remote CI Verification**
+  - Fixed `QA-006` (added configurable `redirect?: RequestRedirect` option to `httpTarget` with regression tests) and ignored `coverage/` in `.gitignore`.
+  - Verified all local checks (`28/28` Vitest tests, **98.83% Stmts / 92.51% Branch**, `9/9` E2E, `13/13` POC, `build:demo`, both examples).
+  - Committed `fb9675f` (`test: comprehensive QA and security regression coverage`) and pushed to `origin/main`.
+  - Verified GitHub Actions run `52162153886` (`ubuntu-latest`, Node.js `22.22.3`) passed all steps (`conclusion: "success"`).
   - Publication status: **Not Published**.
 
 ## Current Task
 
-- Task 14 completed (**PASS WITH LIMITATIONS** — verified on Node.js `v22.22.3` & Angular `22.3.x`; Task 14 changes not yet pushed to GitHub).
+- Task 15 completed (**PASS WITH LIMITATIONS** — verified on Node.js `v22.22.3` & Angular `22.3.x` locally and on `ubuntu-latest` CI).
 
 ## Next Steps
 
-1. Commit and push Task 14 QA fixes & tests to `origin/main` to verify on `ubuntu-latest` CI.
-2. Decide on npm publishing timeline (packages remain **Not Published**).
+1. Decide on npm publishing timeline (packages remain **Not Published**).
+2. Optionally verify Angular 19–21 and Node.js 24 compatibility.
 
 ## Blockers
 
