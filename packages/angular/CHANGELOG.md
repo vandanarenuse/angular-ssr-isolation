@@ -1,5 +1,15 @@
 # Changelog — `@vandanasrenuse/angular-ssr-isolation-angular`
 
+## 0.1.2 – Documentation & npm Presentation Release
+
+### Documentation
+
+- Added comprehensive `README.md` with architecture diagram, installation instructions, Quick Start, TransferState inspection guide, full API reference, security considerations, compatibility matrix, and FAQ.
+
+### Changed
+
+- Updated `@vandanasrenuse/angular-ssr-isolation-core` dependency to `^0.1.2`.
+
 ## 0.1.1 – Personal npm Scope Migration
 
 ### Changed

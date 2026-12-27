@@ -1,6 +1,6 @@
 {
   "name": "@vandanasrenuse/angular-ssr-isolation-core",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "description": "Framework-independent Node.js/TypeScript SSR isolation testing engine.",
   "keywords": [
