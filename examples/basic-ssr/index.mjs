@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import {
   createCanary,
   createIsolationSuite,
+  formatIsolationReport,
   httpTarget,
 } from '@vandanasrenuse/angular-ssr-isolation-core';
 
@@ -56,9 +57,9 @@ async function main() {
       concurrency: 4,
       rounds: 2,
     });
-    const passReport = await suite.run('/profile', { users });
+    const passReport = await suite.run('/profile', { expectedStatus: 200, users });
     console.log('=== BASIC SSR: ISOLATED (PASS) ===');
-    console.log(JSON.stringify(passReport, null, 2));
+    console.log(formatIsolationReport(passReport));
   } finally {
     await isolatedServer.close();
   }
@@ -71,9 +72,9 @@ async function main() {
       concurrency: 2,
       rounds: 1,
     });
-    const failReport = await suite.run('/profile', { users });
+    const failReport = await suite.run('/profile', { expectedStatus: 200, users });
     console.log('\n=== BASIC SSR: DELIBERATE LEAK (FAIL) ===');
-    console.log(JSON.stringify(failReport, null, 2));
+    console.log(formatIsolationReport(failReport));
   } finally {
     await leakingServer.close();
   }

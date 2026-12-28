@@ -1,5 +1,14 @@
 # Changelog — `@vandanasrenuse/angular-ssr-isolation-core`
 
+## 0.2.0 – HTTP Status Validation & Explainable Reports
+
+### Added
+
+- **HTTP Expected-Status Validation (`expectedStatus`):** `suite.run()` now validates HTTP response status codes against `expectedStatus` (default `200`, supporting a single integer or `readonly number[]` in `100–599`), emitting structured `UNEXPECTED_HTTP_STATUS` findings for unexpected `3xx`/`4xx`/`5xx` or mismatched status codes. Anonymous follow-up requests (`verifyAnonymousFollowUp`) intentionally skip `expectedStatus` so legitimate `401`/`403`/`302` responses do not cause false failures.
+- **Explainable Diagnostic Reports (`formatIsolationReport`):** Added a pure, deterministic, dependency-free formatter that converts `IsolationReport` into a human-readable summary with titles, explanations, severities, safe diagnostic details, and actionable remediation guidance for all built-in and Angular finding codes (plus a safe fallback for unknown codes).
+- **Sensitive-Data Redaction in Reports:** `formatIsolationReport()` redacts sensitive detail keys, nested objects, inline `Bearer` tokens, `sid=` cookies, and `iso_canary_...` markers without mutating the input report.
+- **Tests & Documentation:** Added unit/regression tests (`status-validation.test.ts`, `reporter.test.ts`) and updated `README.md` and `docs/guides/core-api.md`.
+
 ## 0.1.2 – Documentation & npm Presentation Release
 
 ### Documentation

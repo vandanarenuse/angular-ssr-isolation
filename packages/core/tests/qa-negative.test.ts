@@ -152,6 +152,7 @@ describe('QA Negative, Edge-Case & Concurrency Tests (@vandanasrenuse/angular-ss
             { id: 'u1', canaries: [createCanary('u1')] },
             { id: 'u2', canaries: [createCanary('u2')] },
           ],
+          expectedStatus: status,
         });
         expect(report.passed).toBe(true);
       }
@@ -286,6 +287,7 @@ describe('QA Negative, Edge-Case & Concurrency Tests (@vandanasrenuse/angular-ss
         });
         const manualReport = await manualSuite.run('/profile', {
           users: [{ id: 'u1', canaries: [createCanary('u1')] }],
+          expectedStatus: 302,
         });
         expect(manualReport.passed).toBe(true);
 

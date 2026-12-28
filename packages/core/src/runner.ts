@@ -1,4 +1,8 @@
-import { evaluateAnonymousResponse, evaluateResponse } from './evaluator.js';
+import {
+  evaluateAnonymousResponse,
+  evaluateResponse,
+  normalizeExpectedStatuses,
+} from './evaluator.js';
 import { redactText, sanitizeRouteForReport } from './redact.js';
 import { executeTargetRequest, normalizeTarget } from './targets.js';
 import type {
@@ -97,6 +101,10 @@ export function createIsolationSuite(
       },
       plugins,
       scenario.cacheCheck,
+      {
+        expectedStatus: scenario.expectedStatus,
+        targetType: target.kind,
+      },
     );
   }
 
@@ -110,6 +118,7 @@ export function createIsolationSuite(
           'Isolation scenario requires at least one synthetic user.',
         );
       }
+      normalizeExpectedStatuses(scenario.expectedStatus);
 
       const safeRoute = sanitizeRouteForReport(route);
       const allSecrets = collectSecrets(scenario.users);

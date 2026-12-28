@@ -2,7 +2,7 @@
 
 A developer-friendly Server-Side Rendering (SSR) isolation testing toolkit for Node.js/TypeScript and Angular. It helps teams detect cross-user data leakage, `TransferState` contamination, and unsafe response caching through reproducible concurrent SSR tests.
 
-> **Current Maturity:** Alpha / Pre-release workspace (`0.1.1`, not published to npm). Built and verified locally on **Node.js `v22.22.3`** and **Angular `22.3.x`**.
+> **Current Maturity:** Pre-1.0 (`0.2.0` release preparation; published packages available on npm under `@vandanasrenuse/angular-ssr-isolation-core` and `@vandanasrenuse/angular-ssr-isolation-angular`). Built and verified on **Node.js `v22.22.3`** and **Angular `22.3.x`**.
 
 ## Package Overview
 

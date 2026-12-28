@@ -19,4 +19,16 @@ export interface AngularTransferStatePluginOptions extends TransferStateOptions 
   appIds?: readonly string[];
   /** Optional list of explicit script IDs when multiple TransferState scripts exist. */
   scriptIds?: readonly string[];
+  /**
+   * Optional list of top-level TransferState keys that must exist in each inspected
+   * TransferState payload. Emits `TRANSFER_STATE_MISSING` if the script is absent or
+   * `TRANSFER_STATE_KEY_MISSING` if a configured key is missing.
+   */
+  expectedKeys?: readonly string[];
+  /**
+   * Optional list of TransferState keys known to hold user-specific data.
+   * Each present key is inspected for cross-user canary leakage (including when
+   * `checkCanaries` is `false`). Presence of a key does not by itself prove isolation.
+   */
+  userScopedKeys?: readonly string[];
 }

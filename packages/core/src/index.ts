@@ -4,6 +4,9 @@ export {
   collectOtherUserCanaries,
   evaluateAnonymousResponse,
   evaluateResponse,
+  normalizeExpectedStatuses,
+  validateHttpStatus,
+  type EvaluateResponseOptions,
 } from './evaluator.js';
 export {
   redactHeaders,
@@ -11,6 +14,7 @@ export {
   redactText,
   sanitizeRouteForReport,
 } from './redact.js';
+export { formatIsolationReport } from './reporter.js';
 export { createIsolationSuite, type IsolationSuite } from './runner.js';
 export { handlerTarget, httpTarget } from './targets.js';
 export type {

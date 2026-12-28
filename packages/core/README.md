@@ -2,7 +2,7 @@
 
 Framework-independent Node.js / TypeScript Server-Side Rendering (SSR) isolation testing engine for detecting potential cross-user data leakage and unsafe response caching.
 
-**Current version:** `0.1.2`  
+**Current version:** `0.2.0`  
 **Repository:** https://github.com/vandanarenuse/angular-ssr-isolation
 
 ---
@@ -70,6 +70,7 @@ The example below uses `createCanary`, `createIsolationSuite`, and `httpTarget` 
 import {
   createCanary,
   createIsolationSuite,
+  formatIsolationReport,
   httpTarget,
 } from '@vandanasrenuse/angular-ssr-isolation-core';
 
@@ -106,7 +107,7 @@ const report = await suite.run('/profile', {
 });
 
 if (!report.passed) {
-  console.error('SSR isolation findings:', JSON.stringify(report.findings, null, 2));
+  console.error(formatIsolationReport(report));
 }
 ```
 
@@ -125,7 +126,7 @@ if (!report.passed) {
 - **HTTP Target Testing (`httpTarget`):** Dispatches real HTTP `GET` requests via `fetch` with `AbortSignal.timeout(timeoutMs)` (default `5000 ms`) and configurable `redirect` (`'follow' | 'manual' | 'error'`).
 - **In-Process Handler Target Testing (`handlerTarget`):** Invokes `(request: Request) => Promise<Response> | Response` directly without opening a network port.
 - **Cache-Header Validation (`validateCacheHeaders`):** Verifies `Cache-Control` directives (`private` / `no-store` vs `public` / `s-maxage`) and case-insensitive `Vary` header tokens.
-- **Result Evaluation & Plugin Support (`evaluateResponse`, `IsolationPlugin`):** Runs custom or framework-specific plugins safely inside `try/catch` (`PLUGIN_ERROR` on exceptions or non-array returns) and supports `transformBodyForHtmlCheck` to avoid duplicate findings.
+- **Result Evaluation & Plugin Support (`evaluateResponse`, `IsolationPlugin`):** Validates expected HTTP status codes (`UNEXPECTED_HTTP_STATUS`, defaulting to `200`), runs custom or framework-specific plugins safely inside `try/catch` (`PLUGIN_ERROR` on exceptions or non-array returns), and supports `transformBodyForHtmlCheck` to avoid duplicate findings.
 - **Safe Diagnostics & Redaction (`redactSecret`, `redactHeaders`, `redactText`, `sanitizeRouteForReport`):** Replaces secrets with an 8-character SHA-256 fingerprint (`[REDACTED:len=...,sha256=...]`) and strips query strings and `#fragments` from reported routes.
 
 ---
@@ -154,13 +155,19 @@ Creates a reusable isolation test suite.
 
 Returns `{ run(route: string, scenario: RunScenarioOptions): Promise<IsolationReport> }`.
 
+`RunScenarioOptions` supports:
+- `users`: `SyntheticUser[]` (at least one user with a unique non-empty `id`).
+- `expectedStatus`: `number | readonly number[]` (defaults to `200`). Any response status outside this list emits `UNEXPECTED_HTTP_STATUS` (`severity: 'error'`). Use `redirect: 'manual'` on `httpTarget` if you want to assert on `3xx` redirects such as `expectedStatus: 302` instead of following them.
+- `cacheCheck`: Optional `CacheValidationOptions`.
+
 ### `validateCacheHeaders(route: string, userId: string, headers: Headers, options: CacheValidationOptions): IsolationFinding[]`
 Validates HTTP `Cache-Control` and `Vary` response headers.
 - `options.expectPrivate`: Requires `private` or `no-store`, and flags `public` or `s-maxage`.
 - `options.expectedVary`: Case-insensitive list of required `Vary` header names.
 - `options.verifyAnonymousFollowUp`: Used by `suite.run()` to send an unauthenticated follow-up request.
 
-### Redaction & Evaluation Helpers
+### Redaction, Formatting & Evaluation Helpers
+- `formatIsolationReport(report: IsolationReport): string` — Formats an `IsolationReport` into a deterministic, redacted, human-readable diagnostic summary with remediation guidance for all supported finding codes (`HTML_CANARY_LEAK`, `TRANSFER_STATE_CANARY_LEAK`, `TRANSFER_STATE_MALFORMED`, `CACHE_CONTROL_UNSAFE`, `VARY_HEADER_MISSING`, `ANONYMOUS_SHARED_RESPONSE_LEAK`, `UNEXPECTED_HTTP_STATUS`, `HTTP_REQUEST_ERROR`, `PLUGIN_ERROR`) and a safe fallback for unknown codes. Does not log to the console or mutate `report`.
 - `redactSecret(value: string): string` — Returns `[REDACTED:len=<n>,sha256=<8-hex>]` (or `'[REDACTED:empty]'`).
 - `redactHeaders(headers: Record<string, string>): Record<string, string>` — Redacts `authorization`, `cookie`, `set-cookie`, and `x-api-key`.
 - `redactText(text: string, secrets: readonly string[]): string` — Replaces secret occurrences in text with `redactSecret()`.
@@ -170,7 +177,7 @@ Validates HTTP `Cache-Control` and `Vary` response headers.
 ### Key Types
 - `SyntheticUser`: `{ id: string; headers?: Record<string, string>; cookies?: Record<string, string>; canaries: string[] }`
 - `IsolationPlugin`: `{ name: string; transformBodyForHtmlCheck?(body: string): string; inspectResponse(context: ResponseInspectionContext): IsolationFinding[] }`
-- `IsolationFindingCode`: `'HTML_CANARY_LEAK' | 'CACHE_CONTROL_UNSAFE' | 'VARY_HEADER_MISSING' | 'ANONYMOUS_SHARED_RESPONSE_LEAK' | 'HTTP_REQUEST_ERROR' | 'PLUGIN_ERROR' | (string & {})`
+- `IsolationFindingCode`: `'HTML_CANARY_LEAK' | 'CACHE_CONTROL_UNSAFE' | 'VARY_HEADER_MISSING' | 'ANONYMOUS_SHARED_RESPONSE_LEAK' | 'UNEXPECTED_HTTP_STATUS' | 'HTTP_REQUEST_ERROR' | 'PLUGIN_ERROR' | (string & {})`
 - `IsolationReport`: `{ passed: boolean; route: string; totalRequests: number; userResults: UserExecutionSummary[]; findings: IsolationFinding[]; disclaimer: string }`
 
 ---

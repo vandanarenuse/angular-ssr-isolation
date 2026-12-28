@@ -1,5 +1,23 @@
 # Changelog — `@vandanasrenuse/angular-ssr-isolation-angular`
 
+## 0.2.0 – TransferState Key Validation & Reporting Integration
+
+### Added
+
+- **Expected TransferState Key Validation (`expectedKeys`):** Validates top-level own-property presence (`Object.hasOwn`) in parsed `<script id="...-state">` JSON payloads, distinguishing missing scripts (`TRANSFER_STATE_MISSING`), malformed payloads (`TRANSFER_STATE_MALFORMED`), and missing individual keys (`TRANSFER_STATE_KEY_MISSING`). Omitted or empty `expectedKeys` adds no requirements.
+- **User-Scoped Key Canary Inspection (`userScopedKeys`):** Targets cross-user synthetic-canary inspection at specific TransferState keys (active even when `checkCanaries: false`) and attributes leaks with `details.key` while deduplicating against full-payload canary scans.
+- **Core Reporting Integration:** `TRANSFER_STATE_MISSING` and `TRANSFER_STATE_KEY_MISSING` are integrated with Core's `formatIsolationReport()` remediation guidance.
+- **Tests, Examples & Documentation:** Added `transfer-state-keys.test.ts`, updated `apps/demo-angular/tests/ssr-isolation.e2e.test.ts` and `examples/multi-user-isolation/index.mjs`, and documented key-validation semantics.
+
+### Changed
+
+- Updated `@vandanasrenuse/angular-ssr-isolation-core` dependency to `^0.2.0`.
+
+### Limitations
+
+- `expectedKeys` validates top-level key presence only, not deep schema correctness.
+- `userScopedKeys` relies on synthetic canary detection and cannot detect arbitrary user-data leakage when values do not contain a configured synthetic canary.
+
 ## 0.1.2 – Documentation & npm Presentation Release
 
 ### Documentation

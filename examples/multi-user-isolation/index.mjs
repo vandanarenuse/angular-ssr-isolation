@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import {
   createCanary,
   createIsolationSuite,
+  formatIsolationReport,
   httpTarget,
 } from '@vandanasrenuse/angular-ssr-isolation-core';
 import { angularTransferState } from '@vandanasrenuse/angular-ssr-isolation-angular';
@@ -70,6 +71,7 @@ async function main() {
   const canaryB = createCanary('bob');
 
   const scenario = {
+    expectedStatus: 200,
     users: [
       { id: 'user-a', cookies: { sid: 'synthetic-a' }, canaries: [canaryA] },
       { id: 'user-b', cookies: { sid: 'synthetic-b' }, canaries: [canaryB] },
@@ -81,6 +83,11 @@ async function main() {
     },
   };
 
+  const transferStatePlugin = angularTransferState({
+    expectedKeys: ['ɵhttp-client|GET|/api/me'],
+    userScopedKeys: ['ɵhttp-client|GET|/api/me'],
+  });
+
   // 1. Isolated mode
   const isolated = await startMultiUserServer({ mode: 'isolated', canaryA, canaryB });
   try {
@@ -88,11 +95,11 @@ async function main() {
       target: httpTarget(isolated.url),
       concurrency: 4,
       rounds: 2,
-      plugins: [angularTransferState()],
+      plugins: [transferStatePlugin],
     });
     const passReport = await suite.run('/dashboard', scenario);
     console.log('=== MULTI-USER: ISOLATED (PASS) ===');
-    console.log(JSON.stringify(passReport, null, 2));
+    console.log(formatIsolationReport(passReport));
   } finally {
     await isolated.close();
   }
@@ -104,11 +111,11 @@ async function main() {
       target: httpTarget(leaking.url),
       concurrency: 2,
       rounds: 1,
-      plugins: [angularTransferState()],
+      plugins: [transferStatePlugin],
     });
     const failReport = await suite.run('/dashboard', scenario);
     console.log('\n=== MULTI-USER: DELIBERATE LEAK (FAIL) ===');
-    console.log(JSON.stringify(failReport, null, 2));
+    console.log(formatIsolationReport(failReport));
   } finally {
     await leaking.close();
   }

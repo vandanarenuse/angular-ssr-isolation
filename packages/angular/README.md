@@ -2,7 +2,7 @@
 
 Angular-specific Server-Side Rendering (SSR) isolation adapter and `TransferState` (`<script id="...-state">`) inspection plugin for `@vandanasrenuse/angular-ssr-isolation-core`.
 
-**Current version:** `0.1.2`  
+**Current version:** `0.2.0`  
 **Repository:** https://github.com/vandanarenuse/angular-ssr-isolation
 
 ---
@@ -55,7 +55,7 @@ flowchart LR
 npm install --save-dev @vandanasrenuse/angular-ssr-isolation-angular
 ```
 
-`@vandanasrenuse/angular-ssr-isolation-core` (`^0.1.1`) and `parse5` (`^8.1.1`) are declared in `dependencies` and installed automatically.
+`@vandanasrenuse/angular-ssr-isolation-core` (`^0.2.0`) and `parse5` (`^8.1.1`) are declared in `dependencies` and installed automatically.
 
 > **Note:** This adapter has **no Angular runtime dependencies** (`@angular/core` or `@angular/ssr` are not required by the package itself) because it inspects serialized SSR HTML and `<script id="...-state">` JSON via `parse5`.
 
@@ -149,7 +149,25 @@ Creates a Core `IsolationPlugin` (`name: 'angular-transfer-state'`) that inspect
 - `options.scriptId`: Explicit script ID override (takes precedence over `appId`).
 - `options.appIds`: Array of `APP_ID`s when multiple Angular apps render on one page.
 - `options.scriptIds`: Array of explicit script IDs.
-- `options.checkCanaries`: Toggle cross-user canary checks (default `true`).
+- `options.checkCanaries`: Toggle cross-user canary checks across the full `TransferState` payload (default `true`).
+- `options.expectedKeys`: Optional list of top-level `TransferState` keys that must exist in each inspected payload. Emits `TRANSFER_STATE_MISSING` if the `<script>` tag is absent, or `TRANSFER_STATE_KEY_MISSING` if a configured key is missing. Omitted or empty `expectedKeys` adds no key-presence requirements.
+- `options.userScopedKeys`: Optional list of `TransferState` keys holding user-specific data. Each present key is inspected for cross-user canary leakage (including when `checkCanaries` is `false`), emitting `TRANSFER_STATE_CANARY_LEAK` with `details.key` if another user's canary appears.
+
+#### Example: Validating Expected & User-Scoped Keys
+
+```ts
+const plugin = angularTransferState({
+  expectedKeys: ['/api/profile', 'settings'],
+  userScopedKeys: ['/api/profile'],
+});
+```
+
+#### What `expectedKeys` and `userScopedKeys` Validate (and Limitations)
+
+- **`expectedKeys`** validates **key presence** (`Object.hasOwn` on the parsed JSON object). It distinguishes a missing `<script>` (`TRANSFER_STATE_MISSING`), a malformed `<script>` (`TRANSFER_STATE_MALFORMED`), and a missing individual key (`TRANSFER_STATE_KEY_MISSING`). It does **not** validate the semantic correctness of the value.
+- **`userScopedKeys`** targets **canary-based cross-user leak detection** at specific keys.
+  - **Limitation of canary-based detection:** If a user-scoped key holds data that does not contain a configured synthetic `canary` from another user, `userScopedKeys` will not detect a leak. Conversely, the mere presence of a `userScopedKey` does **not** prove that the key is isolated.
+  - **Not a replacement for backend authorization:** Frontend SSR isolation tests verify server-rendered output for configured synthetic scenarios; they never replace backend authentication, session validation, or authorization checks.
 
 ### `extractTransferState(html: string, options?: TransferStateOptions): TransferStateExtractResult`
 Parses the matching `<script>` tag from SSR HTML and returns:

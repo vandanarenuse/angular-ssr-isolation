@@ -58,6 +58,8 @@ export interface IsolationSuiteOptions {
 export interface RunScenarioOptions {
   users: SyntheticUser[];
   cacheCheck?: CacheValidationOptions;
+  /** Expected HTTP status code(s). Defaults to `200`. */
+  expectedStatus?: number | readonly number[];
 }
 
 export type IsolationFindingCode =
@@ -65,6 +67,7 @@ export type IsolationFindingCode =
   | 'CACHE_CONTROL_UNSAFE'
   | 'VARY_HEADER_MISSING'
   | 'ANONYMOUS_SHARED_RESPONSE_LEAK'
+  | 'UNEXPECTED_HTTP_STATUS'
   | 'HTTP_REQUEST_ERROR'
   | 'PLUGIN_ERROR'
   | (string & {});

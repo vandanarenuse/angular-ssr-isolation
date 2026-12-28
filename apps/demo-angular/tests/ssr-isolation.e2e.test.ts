@@ -6,6 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   createCanary,
   createIsolationSuite,
+  formatIsolationReport,
   httpTarget,
 } from '@vandanasrenuse/angular-ssr-isolation-core';
 import {
@@ -284,5 +285,188 @@ describe('apps/demo-angular E2E SSR Isolation (Real Angular 22 SSR Server)', () 
     expect(report.passed).toBe(false);
     expect(report.findings[0]?.code).toBe('HTTP_REQUEST_ERROR');
     expect(report.findings[0]?.route).toBe('/profile');
+  });
+
+  it('10. Validates expectedKeys, userScopedKeys, expectedStatus, and formatIsolationReport() in isolated mode', async () => {
+    const canaryA = createCanary('v020-pass-a');
+    const canaryB = createCanary('v020-pass-b');
+
+    const suite = createIsolationSuite({
+      target: httpTarget(baseUrl, { timeoutMs: 5000 }),
+      concurrency: 2,
+      rounds: 1,
+      plugins: [
+        angularTransferState({
+          expectedKeys: ['demoProfileState'],
+          userScopedKeys: ['demoProfileState'],
+        }),
+      ],
+    });
+
+    const report = await suite.run('/profile', {
+      expectedStatus: 200,
+      users: [
+        {
+          id: 'user-a',
+          headers: { Authorization: 'Bearer synthetic-token-a', 'X-Demo-Canary': canaryA },
+          canaries: [canaryA],
+        },
+        {
+          id: 'user-b',
+          headers: { Authorization: 'Bearer synthetic-token-b', 'X-Demo-Canary': canaryB },
+          canaries: [canaryB],
+        },
+      ],
+    });
+
+    expect(report.passed).toBe(true);
+    expect(report.findings).toEqual([]);
+    const formatted = formatIsolationReport(report);
+    expect(formatted).toContain('SSR Isolation Report: PASS');
+    expect(formatted).toContain('Route: /profile');
+  });
+
+  it('11. Detects missing expected TransferState key and formats explainable report', async () => {
+    const canaryA = createCanary('v020-miss-a');
+    const canaryB = createCanary('v020-miss-b');
+
+    const suite = createIsolationSuite({
+      target: httpTarget(baseUrl, { timeoutMs: 5000 }),
+      concurrency: 2,
+      rounds: 1,
+      plugins: [
+        angularTransferState({
+          expectedKeys: ['demoProfileState', 'missingDemoKey'],
+        }),
+      ],
+    });
+
+    const report = await suite.run('/profile', {
+      expectedStatus: 200,
+      users: [
+        {
+          id: 'user-a',
+          headers: { Authorization: 'Bearer synthetic-token-a', 'X-Demo-Canary': canaryA },
+          canaries: [canaryA],
+        },
+        {
+          id: 'user-b',
+          headers: { Authorization: 'Bearer synthetic-token-b', 'X-Demo-Canary': canaryB },
+          canaries: [canaryB],
+        },
+      ],
+    });
+
+    expect(report.passed).toBe(false);
+    expect(
+      report.findings.some(
+        (f) =>
+          f.code === 'TRANSFER_STATE_KEY_MISSING' &&
+          f.details?.['key'] === 'missingDemoKey',
+      ),
+    ).toBe(true);
+
+    const formatted = formatIsolationReport(report);
+    expect(formatted).toContain('SSR Isolation Report: FAIL');
+    expect(formatted).toContain('TRANSFER_STATE_KEY_MISSING - Missing Expected TransferState Key');
+    expect(formatted).toContain('key=missingDemoKey');
+  });
+
+  it('12. Detects canary leak inside userScopedKeys without exposing raw canary in formatted report', async () => {
+    const canaryA = createCanary('v020-scoped-a');
+    const canaryB = createCanary('v020-scoped-b');
+
+    const suite = createIsolationSuite({
+      target: httpTarget(baseUrl, { timeoutMs: 5000 }),
+      concurrency: 2,
+      rounds: 1,
+      plugins: [
+        angularTransferState({
+          userScopedKeys: ['demoProfileState'],
+        }),
+      ],
+    });
+
+    const report = await suite.run('/profile', {
+      expectedStatus: 200,
+      users: [
+        {
+          id: 'user-a',
+          headers: {
+            Authorization: 'Bearer synthetic-token-a',
+            'X-Demo-Canary': canaryA,
+            'X-Demo-Leak-Mode': 'leak-transfer-state-only',
+          },
+          canaries: [canaryA],
+        },
+        {
+          id: 'user-b',
+          headers: {
+            Authorization: 'Bearer synthetic-token-b',
+            'X-Demo-Canary': canaryB,
+            'X-Demo-Leak-Mode': 'leak-transfer-state-only',
+          },
+          canaries: [canaryB],
+        },
+      ],
+    });
+
+    expect(report.passed).toBe(false);
+    expect(
+      report.findings.some(
+        (f) =>
+          f.code === 'TRANSFER_STATE_CANARY_LEAK' &&
+          f.violatedUserBoundary === 'user-a' &&
+          f.observedInUser === 'user-b' &&
+          f.details?.['key'] === 'demoProfileState',
+      ),
+    ).toBe(true);
+
+    const formatted = formatIsolationReport(report);
+    expect(formatted).toContain('TRANSFER_STATE_CANARY_LEAK - Cross-User TransferState Canary Leakage');
+    expect(formatted).toContain('key=demoProfileState');
+    expect(formatted).not.toContain(canaryA);
+  });
+
+  it('13. Detects unexpected HTTP status against expectedStatus and formats explainable report', async () => {
+    const canaryA = createCanary('v020-status-a');
+    const canaryB = createCanary('v020-status-b');
+
+    const suite = createIsolationSuite({
+      target: httpTarget(baseUrl, { timeoutMs: 5000 }),
+      concurrency: 2,
+      rounds: 1,
+      plugins: [angularTransferState()],
+    });
+
+    // /profile returns HTTP 200; expecting 201 deterministically triggers UNEXPECTED_HTTP_STATUS
+    const report = await suite.run('/profile', {
+      expectedStatus: 201,
+      users: [
+        {
+          id: 'user-a',
+          headers: { Authorization: 'Bearer synthetic-token-a', 'X-Demo-Canary': canaryA },
+          canaries: [canaryA],
+        },
+        {
+          id: 'user-b',
+          headers: { Authorization: 'Bearer synthetic-token-b', 'X-Demo-Canary': canaryB },
+          canaries: [canaryB],
+        },
+      ],
+    });
+
+    expect(report.passed).toBe(false);
+    expect(
+      report.findings.some(
+        (f) =>
+          f.code === 'UNEXPECTED_HTTP_STATUS' &&
+          f.details?.['actualStatus'] === 200,
+      ),
+    ).toBe(true);
+
+    const formatted = formatIsolationReport(report);
+    expect(formatted).toContain('UNEXPECTED_HTTP_STATUS - Unexpected HTTP Response Status');
+    expect(formatted).toContain('actualStatus=200');
   });
 });

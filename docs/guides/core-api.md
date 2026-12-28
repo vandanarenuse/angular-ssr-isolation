@@ -35,12 +35,44 @@ const report = await suite.run('/dashboard', {
     { id: 'user-a', cookies: { sid: 'synthetic-a' }, canaries: [canaryA] },
     { id: 'user-b', cookies: { sid: 'synthetic-b' }, canaries: [canaryB] },
   ],
+  expectedStatus: 200, // default is 200; accepts number | number[] (e.g. [200, 204])
   cacheCheck: {
     expectPrivate: true,
     expectedVary: ['Cookie', 'Authorization'],
     verifyAnonymousFollowUp: true,
   },
 });
+```
+
+## Explainable Reports (`formatIsolationReport`)
+
+Use `formatIsolationReport(report)` to convert an `IsolationReport` into a deterministic, redacted diagnostic summary with remediation guidance:
+
+```ts
+import { formatIsolationReport } from '@vandanasrenuse/angular-ssr-isolation-core';
+
+if (!report.passed) {
+  console.error(formatIsolationReport(report));
+}
+```
+
+Example output:
+
+```text
+SSR Isolation Report: FAIL
+Route: /profile
+Total Requests: 2
+
+User Summary:
+- user-a: PASS (requests: 1, findings: 0)
+- user-b: FAIL (requests: 1, findings: 1)
+
+Findings (1):
+1. [ERROR] HTML_CANARY_LEAK - Cross-User HTML Canary Leakage
+   Why: User "user-b" received HTML containing synthetic canary belonging to "user-a".
+   Scope: observedInUser=user-b, violatedUserBoundary=user-a, route=/profile
+   Details: leakedCanaryFingerprint=[REDACTED:len=41,sha256=a34c829a]
+   Remediation: Inspect SSR data handling, shared singletons, module-level state, and per-request response isolation.
 ```
 
 ## Plugin Contract (`IsolationPlugin`)
