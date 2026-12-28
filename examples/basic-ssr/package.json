@@ -8,6 +8,6 @@
     "start": "node index.mjs"
   },
   "dependencies": {
-    "@vandanasrenuse/angular-ssr-isolation-core": "^0.1.1"
+    "@vandanasrenuse/angular-ssr-isolation-core": "^0.2.0"
   }
 }
